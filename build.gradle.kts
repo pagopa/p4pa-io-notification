@@ -210,9 +210,12 @@ openApiGenerate {
     modelPackage.set("it.gov.pagopa.payhub.ionotification.dto.generated")
     configOptions.set(
         mapOf(
+            "generateJsonIncludeAnnotations" to "true",
+            "generateJsonSetterNullsAnnotations" to "false",
             "dateLibrary" to "java8",
             "requestMappingMode" to "api_interface",
             "useSpringBoot4" to "true",
+            "useJspecify" to "true",
             "useJackson3" to "true",
             "interfaceOnly" to "true",
             "useTags" to "true",
@@ -250,6 +253,7 @@ tasks.register<GenerateTask>("openApiGenerateORGANIZATION") {
             "dateLibrary" to "java8",
             "serializableModel" to "true",
             "useSpringBoot4" to "true",
+            "useJspecify" to "true",
             "useJackson3" to "true",
             "useJakartaEe" to "true",
             "useOneOfInterfaces" to "true",
@@ -259,7 +263,7 @@ tasks.register<GenerateTask>("openApiGenerateORGANIZATION") {
             "generateConstructorWithAllArgs" to "true",
             "generatedConstructorWithRequiredArgs" to "true",
             "enumPropertyNaming" to "original",
-            "additionalModelTypeAnnotations" to "@lombok.experimental.SuperBuilder(toBuilder = true)"
+            "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
     library.set("resttemplate")
