@@ -60,7 +60,6 @@ val httpCoreVersion = "5.5.1"
 val kafkaAppender = "0.2.0-RC2"
 val kafkaClientVersion = "4.4.0"
 val fileUploadVersion = "1.6.0"
-val commonsLang3Version = "3.22.0"
 val caffeineVersion = "3.3.1"
 val podamVersion = "8.0.2.RELEASE"
 
@@ -85,10 +84,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("io.micrometer:micrometer-tracing-bridge-otel:$micrometerOtelBridgeVersion")
     implementation("io.micrometer:micrometer-registry-prometheus:$micrometerPrometheusVersion")
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion") {
-        exclude(group = "org.apache.commons", module = "commons-lang3")
-    }
-    implementation("org.apache.commons:commons-lang3:$commonsLang3Version")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion")
     implementation("org.springframework.boot:spring-boot-starter-cache")
     implementation("com.github.ben-manes.caffeine:caffeine:$caffeineVersion")
     implementation("org.openapitools:jackson-databind-nullable:$openApiToolsVersion")
