@@ -7,7 +7,7 @@
 <tr><td>Project</td><td>Version</td><td>License</td></tr>
 <tr>
 <td><a href='https://github.com/yawkat/lz4-java'>at.yawk.lz4:lz4-java</a></td>
-<td>1.16.0</td>
+<td>1.11.4</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
@@ -72,7 +72,7 @@
 </tr>
 <tr>
 <td><a href='https://square.github.io/okhttp/'>com.squareup.okhttp3:okhttp</a></td>
-<td>4.12.0</td>
+<td>4.12.1</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
@@ -102,22 +102,22 @@
 </tr>
 <tr>
 <td><a href='https://github.com/openfeign'>io.github.openfeign:feign-core</a></td>
-<td>13.6.1</td>
+<td>13.17</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://github.com/openfeign'>io.github.openfeign:feign-form</a></td>
-<td>13.6.1</td>
+<td>13.17</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://github.com/openfeign'>io.github.openfeign:feign-form-spring</a></td>
-<td>13.6.1</td>
+<td>13.17</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://github.com/openfeign'>io.github.openfeign:feign-slf4j</a></td>
-<td>13.6.1</td>
+<td>13.17</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
@@ -302,12 +302,12 @@
 </tr>
 <tr>
 <td><a href='https://commons.apache.org/proper/commons-lang/'>org.apache.commons:commons-lang3</a></td>
-<td>3.22.0</td>
+<td>3.21.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://commons.apache.org/proper/commons-text'>org.apache.commons:commons-text</a></td>
-<td>1.13.0</td>
+<td>1.15.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
@@ -722,27 +722,27 @@
 </tr>
 <tr>
 <td><a href='https://projects.spring.io/spring-cloud/spring-cloud-commons/'>org.springframework.cloud:spring-cloud-commons</a></td>
-<td>5.0.3</td>
+<td>5.1.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://projects.spring.io/spring-cloud/spring-cloud-context/'>org.springframework.cloud:spring-cloud-context</a></td>
-<td>5.0.3</td>
+<td>5.1.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://github.com/spring-cloud/spring-cloud-openfeign/spring-cloud-openfeign-core'>org.springframework.cloud:spring-cloud-openfeign-core</a></td>
-<td>5.0.3</td>
+<td>5.1.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://projects.spring.io/spring-cloud'>org.springframework.cloud:spring-cloud-starter</a></td>
-<td>5.0.3</td>
+<td>5.1.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://projects.spring.io/spring-cloud'>org.springframework.cloud:spring-cloud-starter-openfeign</a></td>
-<td>5.0.3</td>
+<td>5.1.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
