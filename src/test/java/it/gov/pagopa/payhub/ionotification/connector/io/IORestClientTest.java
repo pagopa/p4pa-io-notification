@@ -1,10 +1,9 @@
 package it.gov.pagopa.payhub.ionotification.connector.io;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.client.WireMock;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
+import it.gov.pagopa.payhub.ionotification.config.json.JsonConfig;
 import it.gov.pagopa.payhub.ionotification.config.rest.IORestConnectorConfig;
 import it.gov.pagopa.payhub.ionotification.dto.*;
 import it.gov.pagopa.payhub.ionotification.dto.generated.ServiceRequestDTO;
@@ -26,6 +25,7 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.context.support.TestPropertySourceUtils;
+import tools.jackson.databind.ObjectMapper;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static it.gov.pagopa.payhub.ionotification.utils.IOTestMapper.*;
@@ -41,6 +41,7 @@ import static org.junit.jupiter.api.Assertions.*;
                 FeignAutoConfiguration.class,
                 IORestConnectorConfig.class,
                 HttpMessageConvertersAutoConfiguration.class,
+                JsonConfig.class
         })
 @TestPropertySource(
         locations = "classpath:application.yml",
@@ -53,16 +54,19 @@ class IORestClientTest {
 
     @Autowired
     private IORestConnector ioRestConnector;
+    
+    @Autowired
+    private ObjectMapper objectMapper;
 
     @Test
-    void givenCreateServiceThenSuccess() throws JsonProcessingException {
+    void givenCreateServiceThenSuccess() {
         ServiceRequestDTO serviceRequestDTO = createServiceRequestDTO();
 
         wireMockServer.stubFor(post(urlEqualTo("/manage/services"))
-                .withRequestBody(equalToJson(new ObjectMapper().writeValueAsString(serviceRequestDTO)))
+                .withRequestBody(equalToJson(objectMapper.writeValueAsString(serviceRequestDTO)))
                 .willReturn(aResponse()
                         .withHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-                        .withBody(new ObjectMapper().writeValueAsString(createServiceResponseDTO()))
+                        .withBody(objectMapper.writeValueAsString(createServiceResponseDTO()))
                         .withStatus(HttpStatus.OK.value())
                 )
         );
@@ -73,7 +77,7 @@ class IORestClientTest {
     }
 
     @Test
-    void givenCreateServiceWhenErrorFromIOThenThrowCreateServiceInvocationException() throws JsonProcessingException {
+    void givenCreateServiceWhenErrorFromIOThenThrowCreateServiceInvocationException() {
 
         ServiceRequestDTO serviceRequestDTO = createServiceRequestDTO();
 
@@ -94,7 +98,7 @@ class IORestClientTest {
     }
 
     @Test
-    void givenCreateServiceWhenPayloadIsWrongThenThrowCreateServiceInvocationException() throws JsonProcessingException {
+    void givenCreateServiceWhenPayloadIsWrongThenThrowCreateServiceInvocationException() {
 
         ServiceRequestDTO serviceRequestDTO = createServiceRequestDTO();
 
@@ -112,7 +116,7 @@ class IORestClientTest {
 
 
     @Test
-    void givenServiceWhenGetServiceTokenThenSuccess() throws JsonProcessingException {
+    void givenServiceWhenGetServiceTokenThenSuccess() {
 
         wireMockServer.stubFor(get(urlEqualTo("/manage/services/SERVICE_ID/keys"))
                 .willReturn(aResponse()
@@ -128,7 +132,7 @@ class IORestClientTest {
     }
 
     @Test
-    void givenServiceKeysWhenErrorFromIOThenThrowRetrieveServicesInvocationException() throws JsonProcessingException {
+    void givenServiceKeysWhenErrorFromIOThenThrowRetrieveServicesInvocationException() {
 
         wireMockServer.stubFor(get(urlEqualTo("/manage/services/SERVICE_ID/keys"))
                 .willReturn(aResponse()
@@ -143,7 +147,7 @@ class IORestClientTest {
     }
 
     @Test
-    void givenFiscalCodeWhenGetUserProfileTokenThenSuccess() throws JsonProcessingException {
+    void givenFiscalCodeWhenGetUserProfileTokenThenSuccess() {
 
         wireMockServer.stubFor(post(urlEqualTo("/profiles"))
                 .withRequestBody(equalToJson(new ObjectMapper().writeValueAsString(getUserProfileRequest())))
@@ -160,7 +164,7 @@ class IORestClientTest {
     }
 
     @Test
-    void givenGetUserProfileWhenSenderNotAllowedTokenThenReturnNull() throws JsonProcessingException {
+    void givenGetUserProfileWhenSenderNotAllowedTokenThenReturnNull() {
 
         FiscalCodeDTO fiscalCodeDTO = getUserProfileRequest();
         wireMockServer.stubFor(post(urlEqualTo("/profiles"))
@@ -178,7 +182,7 @@ class IORestClientTest {
     }
 
     @Test
-    void givenGetUserProfileWhenErrorFromIOThenThrowRetrieveSenderProfileInvocationException() throws JsonProcessingException {
+    void givenGetUserProfileWhenErrorFromIOThenThrowRetrieveSenderProfileInvocationException() {
 
         FiscalCodeDTO fiscalCodeDTO = getUserProfileRequest();
         wireMockServer.stubFor(post(urlEqualTo("/profiles"))
@@ -195,7 +199,7 @@ class IORestClientTest {
     }
 
     @Test
-    void givenGetAllServicesThenSuccess() throws JsonProcessingException {
+    void givenGetAllServicesThenSuccess() {
         wireMockServer.stubFor(get(urlEqualTo("/manage/services"))
                 .willReturn(aResponse()
                         .withHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
@@ -223,7 +227,7 @@ class IORestClientTest {
     }
 
     @Test
-    void givenServiceWhenSendNotificationThenSuccess() throws JsonProcessingException {
+    void givenServiceWhenSendNotificationThenSuccess() {
 
         wireMockServer.stubFor(post(urlEqualTo("/messages"))
                 .withRequestBody(equalToJson(new ObjectMapper().writeValueAsString(sendNotificationRequest())))
@@ -240,7 +244,7 @@ class IORestClientTest {
     }
 
     @Test
-    void givenSendNotificationWhenWrongPayloadThenThrowIOWrongPayloadException() throws JsonProcessingException {
+    void givenSendNotificationWhenWrongPayloadThenThrowIOWrongPayloadException() {
 
         NotificationDTO notificationQueueDTO = sendNotificationRequest();
         wireMockServer.stubFor(post(urlEqualTo("/messages"))
@@ -257,7 +261,7 @@ class IORestClientTest {
     }
 
     @Test
-    void givenSendNotificationWhenErrorFromIOThenThrowSendNotificationInvocationException() throws JsonProcessingException {
+    void givenSendNotificationWhenErrorFromIOThenThrowSendNotificationInvocationException() {
 
         NotificationDTO notificationQueueDTO = sendNotificationRequest();
         wireMockServer.stubFor(post(urlEqualTo("/messages"))
