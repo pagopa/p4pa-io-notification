@@ -264,5 +264,5 @@ tasks.register<GenerateTask>("openApiGenerateORGANIZATION") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 }
